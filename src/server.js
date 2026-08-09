@@ -3,9 +3,10 @@ const bodyParser = require('body-parser');
 require('./db');
 const authRoutes = require('./routes/auth');
 const postRoutes = require('./routes/posts');
+const uploadRoutes = require('./routes/upload');
 
 const app = express();
-app.use(bodyParser.json());
+app.use(bodyParser.json({ limit: '5mb' }));
 
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
@@ -13,6 +14,7 @@ app.get('/health', (req, res) => {
 
 app.use('/auth', authRoutes);
 app.use('/posts', postRoutes);
+app.use('/upload', uploadRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
