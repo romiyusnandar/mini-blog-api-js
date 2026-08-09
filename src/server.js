@@ -4,6 +4,7 @@ require('./db');
 const authRoutes = require('./routes/auth');
 const postRoutes = require('./routes/posts');
 const uploadRoutes = require('./routes/upload');
+const commentRoutes = require('./routes/comments');
 
 const app = express();
 app.use(bodyParser.json({ limit: '5mb' }));
@@ -15,6 +16,7 @@ app.get('/health', (req, res) => {
 app.use('/auth', authRoutes);
 app.use('/posts', postRoutes);
 app.use('/upload', uploadRoutes);
+app.use('/posts/:postId/comments', commentRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
