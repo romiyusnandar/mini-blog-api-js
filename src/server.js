@@ -6,8 +6,9 @@ const app = express();
 app.use(bodyParser.json());
 
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok' });
+  res.json({ status: 'ok', author: 'rdev' });
 });
+
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
