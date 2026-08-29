@@ -2,3 +2,5 @@ node_modules/
 *.db
 *.sqlite
 .env
+uploads/
+backups/
