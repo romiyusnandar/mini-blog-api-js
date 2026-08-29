@@ -3,7 +3,7 @@ version: "1"
 auto_review: true
 
 # Review output: en | id | zh
-language: "en"
+language: "id"
 
 # Review writing style: friendly | strict | concise
 tone: "strict"
